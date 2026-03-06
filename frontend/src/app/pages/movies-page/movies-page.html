@@ -1,0 +1,16 @@
+<app-main-page></app-main-page>
+
+@for (carousel of carousels; track carousel.searchTerm ?? carousel.titulo) {
+  <ng-container >
+
+  <app-carousel-component
+    [titulo]="carousel.titulo"
+    [posters]="carousel.posters"
+    (selecionar)="selecionarFilme($event)"
+    (carregarMais)="carregarMais(carousel)">
+  </app-carousel-component>
+
+</ng-container>
+}
+
+

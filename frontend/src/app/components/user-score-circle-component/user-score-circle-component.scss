@@ -1,0 +1,25 @@
+.score-wrapper {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.score-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 16px;
+  color: white;
+}
+
+.percent {
+  font-size: 10px;
+  margin-left: 2px;
+}
+
+.progress-circle {
+  transition: stroke-dashoffset 0.8s ease;
+}

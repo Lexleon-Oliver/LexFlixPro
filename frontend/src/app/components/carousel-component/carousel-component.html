@@ -1,0 +1,26 @@
+<div class="container">
+  <div>
+    <br>
+  </div>
+  <div class="movie-row">
+    <h4 class="row-title">{{ titulo }}</h4>
+
+    <div class="row-wrapper">
+
+      <button class="scroll-btn left" (click)="scrollLeft()">❮</button>
+
+      <div class="poster-container" #scrollContainer>
+        @for (poster of posters; track $index) {
+          <img
+            [src]="poster.posterUrl"
+            (click)="onSelect(poster.id)"
+            class="poster-card"
+            alt="Poster">
+        }
+      </div>
+
+      <button class="scroll-btn right" (click)="scrollRight()">❯</button>
+
+    </div>
+  </div>
+</div>

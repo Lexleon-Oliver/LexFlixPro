@@ -1,0 +1,8 @@
+export enum Rating {
+  NAO_AVALIADO = 'NAO_AVALIADO',
+  PESSIMO = 'PESSIMO',
+  RUIM = 'RUIM',
+  REGULAR = 'REGULAR',
+  BOM = 'BOM',
+  EXCELENTE = 'EXCELENTE'
+}

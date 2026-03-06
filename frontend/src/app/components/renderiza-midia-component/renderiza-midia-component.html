@@ -1,0 +1,87 @@
+<div class="midia-container"  [ngStyle]="{'background-image': 'url(https://image.tmdb.org/t/p/original' + (filmeToBanner?.backdropPath || '') + ')'}">
+   <div class="midia-content container-fluid">
+    <div class="row">
+      <div class="col-12 col-md-8">
+        <h1 class="midia-title">{{ filmeToBanner?.title }}</h1>
+        <div>{{filmeToBanner?.tagline}}</div>
+         <div class="modal-details">
+            <div class="modal-infos">
+              @if (filmeToBanner?.releaseDate) {
+                <div class="modal-infos-year">
+                  {{ filmeToBanner?.releaseDate | date:'dd-MM-yyyy' }}
+                </div>
+              }
+              @if (filmeToBanner?.certification) {
+                <div class="modal-infos-minAge" [ngClass]="{
+                    'min-ageL': filmeToBanner?.certification === 'L',
+                    'min-age10': filmeToBanner?.certification === '10',
+                    'min-age12': filmeToBanner?.certification === '12',
+                    'min-age14': filmeToBanner?.certification === '14',
+                    'min-age16': filmeToBanner?.certification === '16',
+                    'min-age18': filmeToBanner?.certification === '18'
+                  }">
+                  {{ filmeToBanner?.certification }}
+                </div>
+              }
+              @if (filmeToBanner?.runtime) {
+                <div class="modal-infos-time">
+                  {{ (filmeToBanner?.runtime || 0) | minutesToHours }}
+                </div>
+              }
+            </div>
+            <div class="modal-details-item">
+              <div>
+                {{ getGenreNames(filmeToBanner?.genres) }}
+              </div>
+              <div>
+                <span> Nome Original:&nbsp;</span>
+                {{ filmeToBanner?.originalTitle }}
+              </div>
+            </div>
+        </div>
+
+        <p class="midia-synopsis">{{ filmeToBanner?.overview }}</p>
+        <div class="midia-rating">
+          <div class="left-group">
+            <app-user-score-circle-component [score]="votePercent"></app-user-score-circle-component>
+            <span class="rating-text">Avaliação dos usuários</span>
+          </div>
+
+          <div class="right-group">
+            @if (filmeToBanner?.myVote !== 'NAO_AVALIADO') {
+              <div class="minha-avaliacao">
+                <div class="mini-circle" (click)="abrirModal()" [style.border-color]="avaliacaoConfig?.color">
+                  {{ avaliacaoConfig?.emoji }}
+                </div>
+                <span>Minha avaliação</span>
+              </div>
+            } @else {
+              <button class="btn-avaliar" (click)="abrirModal()">
+                Avalie agora
+              </button>
+            }
+          </div>
+        </div>
+        <div class="midia-buttons">
+          <button class="btn btn-play" (click)="assistirFilme()">Assistir</button>
+        </div>
+        @if (modalAberto) {
+          <div class="overlay">
+            <div class="modal-avaliacao">
+              <h3>Como você avalia este filme?</h3>
+
+              <div class="emoji-list">
+                @for (item of avaliacaoLista; track item) {
+                  <div class="emoji-item"
+                      (click)="selecionarAvaliacao(item.key)">
+                    {{ item.value.emoji }}
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+    </div>
+   </div>
+</div>
+

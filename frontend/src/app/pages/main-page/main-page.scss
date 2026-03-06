@@ -1,0 +1,23 @@
+
+.main-page {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+app-renderiza-midia {
+  flex-grow: 1;
+  overflow-y: auto;
+  justify-content: center;
+  align-items: center;
+  background-size: cover; /* Garante que a imagem cubra todo o espaço */
+  background-position: center; /* Centraliza a imagem */
+}
+
+.spinner-vermelho {
+  color: red;
+  border-color: currentColor;
+  border-right-color: transparent;
+}
+
