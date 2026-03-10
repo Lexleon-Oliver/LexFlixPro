@@ -1,0 +1,77 @@
+<div class="midia-container"
+  [ngStyle]="{'background-image': 'url(https://image.tmdb.org/t/p/original' + (serieToBanner?.backdropPath || '') + ')'}">
+
+  <div class="midia-content container-fluid">
+    <div class="row">
+      <div class="col-12 col-md-8">
+
+        <h1 class="midia-title">{{ serieToBanner?.title }}</h1>
+
+        <div>{{ serieToBanner?.tagline }}</div>
+
+        <div class="modal-details">
+
+          <div class="modal-infos">
+
+            @if (serieToBanner?.firstAirDate) {
+              <div class="modal-infos-year">
+                {{ serieToBanner?.firstAirDate | date:'dd-MM-yyyy' }}
+              </div>
+            }
+
+            @if (serieToBanner?.certification) {
+              <div class="modal-infos-minAge"
+                [ngClass]="{
+                  'min-ageL': serieToBanner?.certification === 'L',
+                  'min-age10': serieToBanner?.certification === '10',
+                  'min-age12': serieToBanner?.certification === '12',
+                  'min-age14': serieToBanner?.certification === '14',
+                  'min-age16': serieToBanner?.certification === '16',
+                  'min-age18': serieToBanner?.certification === '18'
+                }">
+
+                {{ serieToBanner?.certification }}
+
+              </div>
+            }
+
+          </div>
+
+          <div class="modal-details-item">
+
+            <div>
+              <span>Nome Original:&nbsp;</span>
+              {{ serieToBanner?.originalTitle }}
+            </div>
+
+            <div>
+              {{ serieToBanner?.numberOfSeasons }} Temporadas •
+              {{ serieToBanner?.numberOfEpisodes }} Episódios
+            </div>
+
+          </div>
+
+        </div>
+
+        <p class="midia-synopsis">
+          {{ serieToBanner?.overview }}
+        </p>
+
+        <div class="left-group">
+          <app-user-score-circle-component [score]="votePercent"></app-user-score-circle-component>
+          <span class="rating-text">Avaliação dos usuários</span>
+        </div>
+
+        @if (!modoDetalhes) {
+          <div class="midia-buttons">
+            <button class="btn btn-play" (click)="onVerDetalhes()">
+            Mais Detalhes
+          </button>
+          </div>
+
+        }
+
+      </div>
+    </div>
+  </div>
+</div>

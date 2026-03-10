@@ -1,0 +1,18 @@
+<div class="series-carousel">
+  <div class="row-wrapper">
+    <button class="scroll-btn left" (click)="scrollLeft()">❮</button>
+
+    <div class="poster-container" #scrollContainer>
+      @for (serie of series; track serie.id) {
+        <div class="serie-card" (click)="onSelect(serie)">
+          <img class="poster-card"
+            [src]="'https://image.tmdb.org/t/p/w342' + serie.posterPath"
+            [alt]="serie.title">
+
+        </div>
+      }
+    </div>
+
+    <button class="scroll-btn right" (click)="scrollRight()">❯</button>
+  </div>
+</div>

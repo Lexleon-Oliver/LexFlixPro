@@ -1,0 +1,44 @@
+<div class="container">
+  @for (season of seasons || []; track $index) {
+    <div class="movie-row">
+      <h4 class="row-title">{{ season.name }}</h4>
+      <div class="row-wrapper">
+        <button class="scroll-btn left" (click)="scrollLeft()">❮</button>
+        <div class="poster-container" #scrollContainer>
+          @for (episode of season.episodes; track episode.id) {
+            <div class="episode-card" (click)="onSelect(episode)">
+              <div class="poster-wrapper">
+                <img class="poster-card"
+                  [src]="'https://image.tmdb.org/t/p/w342' + season.posterPath"
+                  alt="Poster">
+
+                <!-- Overlay com informações do episódio -->
+                <div class="episode-overlay">
+                  <h3 class="episode-title">E{{ episode.episodeNumber }} - {{ episode.name }}</h3>
+
+                  <div class="episode-meta">
+                    <span class="meta-item">
+                      <span class="meta-label">Duração:</span>
+                      {{ episode.runtime }} min
+                    </span>
+                    <span class="meta-item">
+                      <span class="meta-label">Estreia:</span>
+                      {{ episode.airDate | date:'dd/MM/yyyy' }}
+                    </span>
+                  </div>
+
+                  <p class="episode-overview">{{ episode.overview }}</p>
+                </div>
+              </div>
+
+              <div class="poster-label">
+                E{{ episode.episodeNumber }} - {{ episode.name }}
+              </div>
+            </div>
+          }
+        </div>
+        <button class="scroll-btn right" (click)="scrollRight()">❯</button>
+      </div>
+    </div>
+  }
+</div>

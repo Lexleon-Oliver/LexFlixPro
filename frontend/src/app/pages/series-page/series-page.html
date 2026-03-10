@@ -1,0 +1,22 @@
+<div class="container-fluid main-page">
+  <app-nav-bar-main-component></app-nav-bar-main-component>
+
+  <!-- Banner com a série em destaque -->
+  @if (selectedSerieForBanner) {
+    <div class="banner-destaque">
+      <app-renderiza-serie-component
+        [serieToBanner]="selectedSerieForBanner"
+        (verDetalhes)="verDetalhes($event)">
+      </app-renderiza-serie-component>
+    </div>
+  }
+
+  <!-- Carrossel com TODAS as séries -->
+  <div class="container mt-4">
+    <h2 class="red">Séries</h2>
+    <app-carousel-serie-component
+      [series]="(series$ | async) || []"
+      (selecionarSerie)="abrirDetalhesSerie($event)">
+    </app-carousel-serie-component>
+  </div>
+</div>

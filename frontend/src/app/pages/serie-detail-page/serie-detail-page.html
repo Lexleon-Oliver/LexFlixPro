@@ -1,0 +1,19 @@
+<div class="container-fluid">
+  <app-nav-bar-main-component></app-nav-bar-main-component>
+
+  @if (serie$ | async; as serie) {
+    <!-- Banner da série específica -->
+    <app-renderiza-serie-component
+      [serieToBanner]="serie"
+      [modoDetalhes]="true"> <!-- Propriedade nova -->
+    </app-renderiza-serie-component>
+
+    <!-- Carrossel com as temporadas da série -->
+    <div class="container mt-4">
+      <app-carousel-season-component
+        [seasons]="serie?.seasons || []"
+        (selecionar)="abrirEpisodio($event)">
+      </app-carousel-season-component>
+    </div>
+  }
+</div>
